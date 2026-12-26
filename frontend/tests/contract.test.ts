@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseFrame,parseRuns,clampIndex,framePath} from '../src/contract.ts';
+const run={id:'yard/a',label:'Illustration',frame_count:3,fps:2,synthetic:true as const};
+const frame={run_id:run.id,index:1,time_s:0.5,width:100,height:50,objects:[{id:'T1',label:'train',bbox:[3,4,20,10],confidence:.8}],rails:[[[0,10],[100,30]]],events:[],synthetic:true};
+test('valid synthetic envelope and frame',()=>{assert.deepEqual(parseRuns({runs:[run]}),[run]);assert.equal(parseFrame(frame,run,1).objects[0].id,'T1');});
+test('rejects non-synthetic or duplicate runs',()=>{assert.throws(()=>parseRuns({runs:[{...run,synthetic:false}]}));assert.throws(()=>parseRuns({runs:[run,run]}));});
+test('rejects mismatched frame and non-synthetic payload',()=>{assert.throws(()=>parseFrame(frame,run,0));assert.throws(()=>parseFrame({...frame,synthetic:false},run,1));});
+test('rejects invalid geometry and fixture score',()=>{assert.throws(()=>parseFrame({...frame,objects:[{...frame.objects[0],bbox:[90,20,30,10]}]},run,1));assert.throws(()=>parseFrame({...frame,objects:[{...frame.objects[0],confidence:1.2}]},run,1));assert.throws(()=>parseFrame({...frame,rails:[[[NaN,0],[1,2]]]},run,1));});
+test('seek clamp and safe path encoding',()=>{assert.equal(clampIndex(-2,run),0);assert.equal(clampIndex(200,run),2);assert.equal(framePath(run,1),'/api/runs/yard%2Fa/frames/1');});
