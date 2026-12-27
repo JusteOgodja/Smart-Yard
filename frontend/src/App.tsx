@@ -14,7 +14,7 @@ export default function App() {
       <a href="#main" className="brand" onClick={()=>navigate('replay')}><span className="brandmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4v24M24 4v24M6 9h20M6 16h20M6 23h20" stroke="currentColor" strokeWidth="2.5" fill="none"/></svg></span>
         <span><strong>Smart Yard</strong><small>Railway perception replay</small></span></a>
       <nav aria-label="Main navigation"><button aria-current={page==='replay'?'page':undefined} onClick={()=>navigate('replay')}>Supervision</button><button aria-current={page==='results'?'page':undefined} onClick={()=>navigate('results')}>Model results</button></nav>
-      <a className="repository" href="https://github.com/JusteOgodja/Smart-Yard-portfolio" target="_blank" rel="noreferrer">Source repository ↗</a>
+      <a className="repository" href="https://github.com/JusteOgodja/Smart-Yard" target="_blank" rel="noreferrer">Source repository ↗</a>
     </header>
     <main id="main">{page==='replay'?<ReplayPage replay={replay}/>:<ResultsPage/>}
       <footer><span>Smart Yard / Synthetic replay console</span><span>Original research evidence and synthetic replay are separate.</span></footer>

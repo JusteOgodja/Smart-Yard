@@ -39,3 +39,26 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Build production image
+        run: docker build --tag smart-yard-test .
+      - name: Exercise the actual production entry point
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --rm --name smart-yard-test -e PORT=10000 -p 127.0.0.1:10000:10000 smart-yard-test
+          trap 'docker logs smart-yard-test || true; docker rm -f smart-yard-test || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:10000/api/health >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:10000/api/health >/dev/null
+          SMART_YARD_SMOKE_URL=http://127.0.0.1:10000 SMART_YARD_PUBLIC_SMOKE=1 node --experimental-strip-types frontend/tests/http-smoke.mjs

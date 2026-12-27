@@ -44,6 +44,6 @@ export function ResultsPage() {
     })}</div>
     <section className="panel limitations"><h2>What these results establish</h2><p>Detection shows promising historical validation on the later run. Segmentation remains a limitation; the one- and six-class tasks cannot be compared as a controlled experiment. Peak metrics are retrospectively selected from each validation history.</p>
       <p>Independent test performance, tracking consistency, OCR, operational throughput and railway safety were not measured here.</p>
-      <a href="https://github.com/JusteOgodja/Smart-Yard-portfolio/blob/main/docs/historical-results.md" target="_blank" rel="noreferrer">Read the methodology and source attribution ↗</a></section>
+      <a href="https://github.com/JusteOgodja/Smart-Yard/blob/main/docs/historical-results.md" target="_blank" rel="noreferrer">Read the methodology and source attribution ↗</a></section>
   </>;
 }
