@@ -54,4 +54,4 @@ All four configurations record CPU, seed 0, pretrained models and validation ena
 | `segment/train` | `05c2ee52fb64d104060d4969ac107d1040bcf3c5` | `cd7529fb9896bcda2a1d1639514b586fd707be32` |
 | `segment/train2` | `b6e8429e1e24d5ad4f6109cc434e22343b88d0dd` | `11a4f350a23f662bcd1af48f159c096550ae254d` |
 
-The public commit establishes Juste OGODJA's contribution within a collaborative project, not sole authorship of all team work. The portfolio software is an independent reconstruction of the replay concept. No private team assets are included.
+The linked public commit records my contribution within the collaborative project, not sole authorship of the entire team project. The replay application is an independent reconstruction of the supervision concept. No private team assets are included.

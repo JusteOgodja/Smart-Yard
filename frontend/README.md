@@ -1,4 +1,4 @@
-# Smart Yard portfolio frontend
+# Smart Yard replay frontend
 
 Original, local-only React/Vite UI for explicitly synthetic, precomputed railway-vision replay fixtures. The schematic represents coordinates from the API, not a camera image. No operational decision, model inference, control, or accuracy measurement is performed.
 
