@@ -1,13 +1,13 @@
-# Proposed publication inventory (not authorization)
+# Publication inventory and evidence boundary
 
 The following files are the entire independent showcase Git tree. No original
 private repository, private history, industrial assets, training data/labels,
 weights, environment, secrets or generated runtime files are included. The
 public contribution link is evidence of a team-project contribution only.
 
-The screenshot is a generated illustration of this showcase, stored locally
-under ignored runtime; it is not part of the repository. Node/Python caches and
-build outputs are excluded. Before publishing, obtain the owner's express
+The screenshot is a capture of this independent synthetic showcase, originally stored locally
+under ignored runtime; its selected non-confidential copy is now included in docs/assets. Node/Python caches and
+build outputs are excluded. Before publishing additional team material, obtain the owner's express
 authorization and confirm rights for all content. No license has been assumed.
 
 - `.github/workflows/verify.yml`
@@ -36,3 +36,12 @@ authorization and confirm rights for all content. No license has been assumed.
 - `requirements-dev.txt`
 - `requirements.txt`
 - `tests/test_replay.py`
+
+## Presentation evidence additions
+
+- docs/historical-results.md — sourced historical public validation metrics and limitations.
+- docs/assets/validation-curves.svg — plotted recorded public validation points.
+- docs/assets/validation-metrics.csv — narrow extraction of public numeric metrics only.
+- docs/assets/synthetic-replay.png — independent synthetic UI screenshot.
+
+No industrial or private data, weights, images, or source code added.
