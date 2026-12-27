@@ -6,7 +6,9 @@ A non-confidential portfolio of a collaborative railway vision project, with his
 
 [Historical ML results](docs/historical-results.md) · [Architecture](docs/architecture.md) · [Personal contribution](https://github.com/JusteOgodja/Projet-Innov-Siana/commit/1a33fdd2a2761e55726fa92d8d8b94e45933c82f) · [CI checks](https://github.com/JusteOgodja/Smart-Yard-portfolio/actions)
 
-![Synthetic Smart Yard replay console, showing a schematic rail layout and illustrative tracked object](docs/assets/synthetic-replay.png)
+![Synthetic Smart Yard replay console, showing schematic rails and illustrative tracked objects](docs/assets/synthetic-replay.png)
+
+![Model validation view with complete public archived curves](docs/assets/model-validation.png)
 
 ## Evidence at a glance
 
@@ -28,7 +30,7 @@ These numbers come from preserved public training logs, **not from the synthetic
 | Perception | YOLOv11 train detection and rail segmentation | Invented bounding boxes and rail polylines |
 | Temporal processing | Tracking and occupancy/event records | Deterministic track IDs and fixture annotations |
 | Application | FastAPI, structured replay and React interface | Local FastAPI, validated contracts, React replay and original SVG |
-| Evidence | Historical public validation logs and personal commit | 16 backend and 5 frontend tests, typecheck, lint, build and HTTP smoke |
+| Evidence | Historical public validation logs and personal commit | 16 backend and 10 frontend tests, typecheck, lint, build and HTTP smoke |
 
 No claim of real-time model inference, operational railway reliability or individual ownership of the entire team system is made. The distinction is intentional: the demo is safe to share without the industrial data or private implementation.
 
@@ -45,9 +47,10 @@ original team source files or that the author built the whole team project alone
 
 - Read-only detection/rail/track annotations as bounded illustrative frames.
 - Persistent synthetic track identifiers, run selection, frame seek, play/pause,
-  a schematic SVG visualization and event timeline.
+  a schematic SVG visualization and clickable observed-event timeline.
 - FastAPI run/frame/SSE contracts; the UI uses bounded sequential HTTP frame
   retrieval. SSE is available separately and tested.
+- Separate model-validation view loads the same archived CSV as the results report; final and peak strict-mAP summaries are calculated from the rows.
 - Explicit synthetic labels, validation of bounds, duplicate IDs and malformed
   input, visible unavailable/error states rather than silent fabricated fallback.
 
@@ -55,6 +58,15 @@ The displayed confidence is a fixed illustrative fixture value, **not measured
 model confidence or accuracy**. This does not perform live inference, OCR,
 segmentation, railway actuation, safety signaling, collision avoidance or
 operational decision-making. There is no actual railway connection.
+
+## Repository layout
+
+- `backend/`: API contracts, deterministic fixture generator, and read-only endpoints.
+- `frontend/src/replay/`: playback state, observed history, viewport, controls and inspector.
+- `frontend/src/results/`: validated CSV reader, summaries and validation charts.
+- `docs/`: architecture, historical source register and screenshots.
+- `tests/`, `frontend/tests/`: backend and frontend automated tests.
+- `.github/workflows/`: continuous integration.
 
 ## Local start
 
@@ -91,9 +103,10 @@ npm run lint
 npm run build
 ```
 
-Backend 16/16 tests; frontend 5/5 contract tests; typecheck/lint/build passed.
+Backend 16/16 tests; frontend 10/10 contract, event-history and metrics tests; typecheck/lint/build passed.
 Integrated HTTP smoke verified the built page, generated JS, frontend proxy
 and 3 frame positions each on both synthetic runs.
+A Chromium browser check also exercised scenario selection, frame seeking, play/pause, event navigation, historical epoch toggles and narrow-screen overflow.
 Python tests used an existing matching-version isolated environment; frontend
 dependencies were freshly installed from the official npm registry.
 See [docs/architecture.md](docs/architecture.md).
