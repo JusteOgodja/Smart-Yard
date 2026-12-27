@@ -2,9 +2,9 @@
 
 **Computer vision · Machine learning · Data engineering · Full-stack replay**
 
-A non-confidential portfolio of a collaborative railway vision project, with historical model evidence and an independent, read-only synthetic supervision demo.
+My portfolio for Smart Yard, a collaborative railway computer-vision project. I contributed to train detection and tracking and rail segmentation, and this repository brings together the historical model evidence and an independent, read-only supervision demo.
 
-[Historical ML results](docs/historical-results.md) · [Architecture](docs/architecture.md) · [Personal contribution](https://github.com/JusteOgodja/Projet-Innov-Siana/commit/1a33fdd2a2761e55726fa92d8d8b94e45933c82f) · [CI checks](https://github.com/JusteOgodja/Smart-Yard-portfolio/actions)
+[Historical ML results](docs/historical-results.md) · [Architecture](docs/architecture.md) · [My contribution](https://github.com/JusteOgodja/Projet-Innov-Siana/commit/1a33fdd2a2761e55726fa92d8d8b94e45933c82f) · [CI checks](https://github.com/JusteOgodja/Smart-Yard-portfolio/actions)
 
 ![Synthetic Smart Yard replay console, showing schematic rails and illustrative tracked objects](docs/assets/synthetic-replay.png)
 
@@ -32,16 +32,11 @@ These numbers come from preserved public training logs, **not from the synthetic
 | Application | FastAPI, structured replay and React interface | Local FastAPI, validated contracts, React replay and original SVG |
 | Evidence | Historical public validation logs and personal commit | 16 backend and 10 frontend tests, typecheck, lint, build and HTTP smoke |
 
-No claim of real-time model inference, operational railway reliability or individual ownership of the entire team system is made. The distinction is intentional: the demo is safe to share without the industrial data or private implementation.
+I separate the original team's vision pipeline from this public showcase so the work can be explored without sharing industrial data or the private implementation. The demo does not establish real-time inference or operational railway reliability.
 
 ## Showcase scope
 
-A small, original portfolio reconstruction of the *supervision/replay concept* of
-the collaborative Smart Yard railway computer-vision project. This showcase
-contains **no industrial images, videos, trained weights, real camera identifiers,
-real run records, or copied private repository code**. It is an independent
-AI-assisted reconstruction for presentation, not a claim that these are the
-original team source files or that the author built the whole team project alone.
+I prepared this independent, AI-assisted reconstruction of the *supervision/replay concept* for my portfolio. It contains **no industrial images, videos, trained weights, real camera identifiers, real run records, or copied private repository code**. It is separate from the original collaborative implementation.
 
 ## What it demonstrates
 
@@ -111,15 +106,8 @@ Python tests used an existing matching-version isolated environment; frontend
 dependencies were freshly installed from the official npm registry.
 See [docs/architecture.md](docs/architecture.md).
 
-## Original project and contribution boundary
+## My contribution to the original project
 
-The team project includes precomputed vision modules and a replay/supervision
-backend. Juste OGODJA has a verified personal public branch contribution:
-[public fork, commit 1a33fdd](https://github.com/JusteOgodja/Projet-Innov-Siana/commit/1a33fdd2a2761e55726fa92d8d8b94e45933c82f),
-authored by GitHub user JusteOgodja, titled "Commit yolo model." It includes
-train-detection/tracking and rail-segmentation inference scripts. This establishes
-a contribution, not sole authorship, accuracy, or the provenance/permission of
-every dataset. No model or dataset was fetched or run for this showcase.
-The original project remains separate; no private source is reproduced here.
-Publication of additional original team material requires the owner's explicit approval and verification of applicable
-rights; no repository-wide license has been selected.
+Smart Yard was developed collaboratively. My contribution included train-detection and tracking scripts and rail-segmentation inference using YOLOv11. The corresponding code is available in [my public contribution, commit 1a33fdd](https://github.com/JusteOgodja/Projet-Innov-Siana/commit/1a33fdd2a2761e55726fa92d8d8b94e45933c82f).
+
+The historical validation results document the original experiments, not new training or an independent test. I have kept the original project separate from this portfolio: no model, dataset or private source was fetched or run for the showcase. Additional team material would require permission and verification of applicable rights before publication. No repository-wide license has been selected.
