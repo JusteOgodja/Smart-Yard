@@ -108,6 +108,17 @@ Open http://127.0.0.1:10000. In another terminal, run
 `/api/health` as the health check and no credentials or storage services.
 Free web services can sleep when idle; initial visits may take longer.
 
+Alternatively, import this public repository into Vercel's Hobby plan with
+**FastAPI** as the framework, the repository root (not `frontend/`), production
+branch `main` and no output-directory or install-command override. The
+`vercel.json` build command compiles the frontend and packages it with the
+single Python 3.12 ASGI function in `app.py`; no Docker, API key,
+database, paid integration or other environment variables are needed.
+The same bounded public API and security headers are used. Verify
+`/api/health`, the replay page and frame reads after import. Hobby is
+subject to Vercel's usage limits and non-commercial terms; this demo does
+not require paid compute. The Docker/Render setup remains available.
+
 ## Validation
 
 ```powershell
