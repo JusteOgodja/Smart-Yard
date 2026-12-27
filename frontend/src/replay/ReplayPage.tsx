@@ -22,7 +22,7 @@ export function ReplayPage({ replay }: { replay: Replay }) {
     <div className="workspace">
       <section className="panel replay-panel">
         <div className="panel-heading"><div><h2>{run?.label ?? 'Replay viewport'}</h2><p>Read-only, deterministic fixture</p></div>
-          <span className={`status ${error?'failure':''}`} role="status"><i/>{error?'Unavailable':loading?(displayFrame?'Loading next frame':'Loading'):playing?'Playing':frame?'Ready':'Idle'}</span></div>
+          <span className={`status ${error?'failure':''}`} role="status"><i/>{error?'Unavailable':loading?(displayFrame?'Buffering':'Loading'):playing?'Playing':frame?'Ready':'Idle'}</span></div>
         <div className="viewport">{displayFrame ? <YardViewport frame={displayFrame}/> : <div className="empty"><h3>{loading?'Loading selected frame…':error?'Frame unavailable':'Select a scenario'}</h3><p>{error?'Reconnect to the local API and retry.':'No unverified fallback footage is shown.'}</p></div>}</div>
         <div className="legend"><span><i className="rail-key"/> Rail geometry</span><span><i className="box-key"/> Tracked object</span><span>Illustrative coordinates</span></div>
         <ReplayControls replay={replay}/>

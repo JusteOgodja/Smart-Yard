@@ -12,6 +12,7 @@
   --signal: #a45f15;
 }
 * { box-sizing: border-box; }
+html { scrollbar-gutter:stable; }
 body { margin: 0; min-width: 320px; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -55,10 +56,11 @@ h2 { font-size:18px; line-height:1.25; font-weight:660; letter-spacing:-.3px; ma
 .status i { width:8px; height:8px; border-radius:50%; background:#198371; }
 .status.failure { color:#a72c37; background:#fff0f1; }
 .status.failure i { background:#a72c37; }
-.viewport { margin:0 16px; background:#122938; border:1px solid #294854; border-radius:5px; aspect-ratio:16/9; display:grid; place-items:center; overflow:hidden; }
-.schematic { width:100%; height:100%; display:block; }
+.replay-panel .status { flex:none; min-width:7.25rem; justify-content:center; }
+.viewport { position:relative; min-width:0; margin:0 16px; background:#122938; border:1px solid #294854; border-radius:5px; aspect-ratio:16/9; display:grid; place-items:center; overflow:hidden; }
+.schematic { position:absolute; inset:0; width:100%; height:100%; display:block; }
 .lane-label { fill:#9ab2bf; font-size:13px; font-weight:700; letter-spacing:1px; }
-.empty { color:#c4d7df; text-align:center; padding:18px; }
+.empty { position:absolute; inset:0; display:grid; align-content:center; color:#c4d7df; text-align:center; padding:18px; }
 .empty h3 { margin:0 0 8px; font-size:18px; }
 .empty p { font-size:13px; margin:0; }
 .legend { padding:10px 17px 12px; display:flex; flex-wrap:wrap; gap:16px; color:var(--muted); font-size:12px; }
@@ -67,6 +69,7 @@ h2 { font-size:18px; line-height:1.25; font-weight:660; letter-spacing:-.3px; ma
 .box-key { display:inline-block; width:18px; height:12px; border:2px dashed #25859a; }
 .replay-controls { border-top:1px solid var(--line); padding:16px 18px; }
 .timeline-caption { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); }
+.timeline-caption span { font-variant-numeric:tabular-nums; white-space:nowrap; }
 .timeline-caption strong { color:var(--ink); font-size:13px; }
 .timeline input { display:block; width:100%; margin:10px 0 0; accent-color:var(--accent); cursor:pointer; }
 .timeline-markers { height:13px; margin:0 9px 12px; position:relative; }
@@ -76,10 +79,16 @@ h2 { font-size:18px; line-height:1.25; font-weight:660; letter-spacing:-.3px; ma
 .transport button { min-height:38px; }
 .primary-button { background:var(--accent); color:#fff; border-color:var(--accent); min-width:102px; }
 .primary-button:hover:not(:disabled) { background:#075968; color:#fff; }
-.timecode { margin-left:auto; font-variant-numeric:tabular-nums; font-weight:650; font-size:14px; }
+.timecode { margin-left:auto; flex:0 0 9rem; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:650; font-size:14px; }
 .timecode small { font-size:12px; color:var(--muted); font-weight:400; }
 .inspector { display:grid; gap:16px; }
-.inspector-body { padding:0 18px 10px; }
+/* Playback changes content, not the dimensions of its surrounding cards.
+   The fixture has up to two tracks; longer lists scroll without moving other panels. */
+.inspector { align-items:start; min-width:0; }
+.inspector-body,.event-list { min-width:0; overflow:auto; scrollbar-gutter:stable; }
+.inspector-body { block-size:14rem; padding:0 18px 10px; }
+.event-list { block-size:14rem; }
+.inspector-body:focus-visible,.event-list:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
 .track { border-top:1px solid #e3eaed; padding:14px 0; }
 .track-title { display:flex; gap:9px; align-items:center; font-size:14px; font-weight:650; }
 .track-dot { width:11px; height:11px; border:1px solid #7b8c93; border-radius:2px; }
@@ -90,7 +99,7 @@ h2 { font-size:18px; line-height:1.25; font-weight:660; letter-spacing:-.3px; ma
 .score-meter span { display:block; height:100%; border-radius:3px; }
 .track small { color:var(--muted); font-size:11px; display:block; margin-top:8px; font-variant-numeric:tabular-nums; }
 .panel-note { color:var(--muted); background:#f6f9fa; border-top:1px solid #e1e8ea; padding:11px 18px; font-size:11.5px; line-height:1.5; margin:0; }
-.event-list { max-height:290px; overflow:auto; padding:0 12px 10px; }
+.event-list { padding:0 12px 10px; }
 .event-row { width:100%; border:0; border-top:1px solid #e1e8ea; border-radius:0; display:grid; grid-template-columns:46px 1fr 10px; align-items:center; gap:7px; text-align:left; padding:11px 6px; font-weight:400; }
 .event-row.selected { background:#edf7f8; }
 .event-time { font-variant-numeric:tabular-nums; color:#986019; font-size:12px; font-weight:650; }
@@ -146,6 +155,12 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:9px; c
   .viewport { margin:0 10px; }
   .legend { padding:9px 12px; gap:9px; font-size:11px; }
   .metric-grid { grid-template-columns:repeat(2,1fr); }
-  .timecode { width:100%; margin-left:0; }
+  .timecode { flex:0 0 100%; margin-left:0; text-align:left; }
+}
+@media(max-width:380px) {
+  .transport { gap:6px; }
+  .transport button { padding-inline:10px; }
+  .timeline-caption strong { font-size:12px; }
+  .replay-panel .status { min-width:6rem; font-size:11px; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }

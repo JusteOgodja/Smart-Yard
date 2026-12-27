@@ -65,7 +65,7 @@ export function useReplay() {
       setPlaying(true);
     }
   }
-  return { runs, run, index, frame: current, displayFrame: current ?? (playing && !error && frame?.run_id === run?.id ? frame : null), history, playing, loading: pending, error,
+  return { runs, run, index, frame: current, displayFrame: current ?? (!error && frame?.run_id === run?.id ? frame : null), history, playing, loading: pending, error,
     choose, seek, toggle, pause: () => setPlaying(false),
     retry: () => run ? setFrameRetry(v => v + 1) : setRetry(v => v + 1) };
 }
