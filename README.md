@@ -84,7 +84,29 @@ npm run dev
 
 Open the local address reported by Vite (normally http://localhost:5173).
 For production-build checks use `npm run build` and `npm run preview`.
-Only loopback services are intended; there is no authentication.
+The local development command binds the backend to loopback; it has no authentication.
+
+## Public synthetic replay deployment
+
+The deployment image serves the compiled React application and the bounded
+FastAPI frame-read API at the same HTTPS origin. It runs without credentials
+or external data. The public application has no uploads, mutations, control
+routes, OpenAPI UI, live inference or access to private project material.
+The local-only SSE extension is not exposed on the public service.
+
+To exercise the production entry point locally:
+
+```sh
+cd frontend && npm ci --ignore-scripts && npm run build && cd ..
+python -m uvicorn backend.public:create_app --factory --host 127.0.0.1 --port 10000
+```
+
+Open http://127.0.0.1:10000. In another terminal, run
+`SMART_YARD_SMOKE_URL=http://127.0.0.1:10000 SMART_YARD_PUBLIC_SMOKE=1 node --experimental-strip-types frontend/tests/http-smoke.mjs`
+(POSIX shell). CI also tests the actual Docker image. Deploy using the root
+`Dockerfile` and `render.yaml` on Render's Free web-service tier, with
+`/api/health` as the health check and no credentials or storage services.
+Free web services can sleep when idle; initial visits may take longer.
 
 ## Validation
 
