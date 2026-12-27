@@ -4,7 +4,7 @@
 
 Smart Yard is a collaborative railway computer-vision project focused on train detection, tracking and rail segmentation. I contributed to those components. This repository brings together the historical model evidence and an independent, read-only supervision demo.
 
-[Historical ML results](docs/historical-results.md) · [Architecture](docs/architecture.md) · [My contribution](https://github.com/JusteOgodja/Projet-Innov-Siana/commit/1a33fdd2a2761e55726fa92d8d8b94e45933c82f) · [CI checks](https://github.com/JusteOgodja/Smart-Yard-portfolio/actions)
+[Historical ML results](docs/historical-results.md) · [Architecture](docs/architecture.md) · [My contribution](https://github.com/JusteOgodja/Projet-Innov-Siana/commit/1a33fdd2a2761e55726fa92d8d8b94e45933c82f) · [CI checks](https://github.com/JusteOgodja/Smart-Yard/actions)
 
 ![Synthetic Smart Yard replay console, showing schematic rails and illustrative tracked objects](docs/assets/synthetic-replay.png)
 
