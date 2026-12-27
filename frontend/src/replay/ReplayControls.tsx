@@ -1,7 +1,7 @@
 import type { Replay } from './useReplay.ts';
 
 export function ReplayControls({ replay }: { replay: Replay }) {
-  const { run, index, frame, playing, history, seek, toggle, error } = replay;
+  const { run, index, displayFrame, frame, playing, history, seek, toggle, error } = replay;
   const last = Math.max(0, (run?.frame_count ?? 1) - 1);
   return <div className="replay-controls">
     <div className="timeline">
@@ -20,7 +20,7 @@ export function ReplayControls({ replay }: { replay: Replay }) {
       <button className="primary-button" disabled={!run||!!error||(!playing&&!frame)} onClick={toggle}>{playing?'Ⅱ Pause':'▶ Play'}</button>
       <button aria-label="Next frame" disabled={!run||index>=last} onClick={()=>seek(index+1)}>›</button>
       <button disabled={!run} onClick={()=>seek(0)}>Reset</button>
-      <span className="timecode">{frame ? frame.time_s.toFixed(2) : '—'} s <small>/ {run?(last/run.fps).toFixed(2):'—'} s</small></span>
+      <span className="timecode">{displayFrame ? displayFrame.time_s.toFixed(2) : '—'} s <small>/ {run?(last/run.fps).toFixed(2):'—'} s</small></span>
     </div>
   </div>;
 }
