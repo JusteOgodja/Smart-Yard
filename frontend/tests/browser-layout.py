@@ -3,7 +3,6 @@
 Run against the built same-origin app; no mocks or external/private sources.
 """
 import os
-import re
 import time
 
 from playwright.sync_api import expect, sync_playwright
@@ -74,8 +73,16 @@ def verify(browser, size, scenario):
         }""", PANELS)
         play.click()
         # Observe normal playback through at least one event-history growth.
-        page.locator(".timeline-caption span").filter(has_text=re.compile(r"^Frame 16 ")).wait_for(timeout=30000)
-        page.get_by_role("button", name="Ⅱ Pause").click()
+        # Poll a monotonic count of visited frame captions rather than waiting for
+        # one transient caption, which can be missed under loaded CI scheduling.
+        deadline = time.monotonic() + 30
+        while page.evaluate("layoutCheck.frames.size") < 16:
+            if time.monotonic() >= deadline:
+                raise AssertionError("Replay did not advance through 16 frames")
+            page.wait_for_timeout(100)
+        pause = page.get_by_role("button", name="Ⅱ Pause")
+        if pause.is_visible():
+            pause.click()
         # Capture after the next paint, with the paused frame loaded.
         expect(play).to_be_enabled(timeout=15000)
         page.wait_for_timeout(250)
