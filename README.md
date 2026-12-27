@@ -1,4 +1,38 @@
-# Smart Yard — synthetic replay showcase
+# Smart Yard | Railway computer-vision portfolio
+
+**Computer vision · Machine learning · Data engineering · Full-stack replay**
+
+A non-confidential portfolio of a collaborative railway vision project, with historical model evidence and an independent, read-only synthetic supervision demo.
+
+[Historical ML results](docs/historical-results.md) · [Architecture](docs/architecture.md) · [Personal contribution](https://github.com/JusteOgodja/Projet-Innov-Siana/commit/1a33fdd2a2761e55726fa92d8d8b94e45933c82f) · [CI checks](https://github.com/JusteOgodja/Smart-Yard-portfolio/actions)
+
+![Synthetic Smart Yard replay console, showing a schematic rail layout and illustrative tracked object](docs/assets/synthetic-replay.png)
+
+## Evidence at a glance
+
+| Original project: archived model validation | Value | Interpretation |
+|---|---:|---|
+| Train detection, run `detect/train5`, final epoch 60 | 89.90% mAP50 | Bounding-box validation, not an independent test |
+| Train detection, same run and epoch | 70.07% mAP50–95 | Stricter average across IoU thresholds |
+| Rail masks, six-class run `segment/train`, final epoch 80 | 29.01% mask mAP50–95 | Segmentation remains a limitation |
+| Rail masks, one-class run `segment/train2`, final epoch 60 | 19.31% mask mAP50–95 | Different label scheme; not a controlled comparison |
+
+These numbers come from preserved public training logs, **not from the synthetic replay or new training**. All four complete historical traces, precision/recall, final/peak epochs, configs, source links and limitations are documented in [Historical model results](docs/historical-results.md).
+
+![Historical validation curves for four runs](docs/assets/validation-curves.svg)
+
+## From model outputs to supervision
+
+| Layer | Original team project | Independent public showcase |
+|---|---|---|
+| Perception | YOLOv11 train detection and rail segmentation | Invented bounding boxes and rail polylines |
+| Temporal processing | Tracking and occupancy/event records | Deterministic track IDs and fixture annotations |
+| Application | FastAPI, structured replay and React interface | Local FastAPI, validated contracts, React replay and original SVG |
+| Evidence | Historical public validation logs and personal commit | 16 backend and 5 frontend tests, typecheck, lint, build and HTTP smoke |
+
+No claim of real-time model inference, operational railway reliability or individual ownership of the entire team system is made. The distinction is intentional: the demo is safe to share without the industrial data or private implementation.
+
+## Showcase scope
 
 A small, original portfolio reconstruction of the *supervision/replay concept* of
 the collaborative Smart Yard railway computer-vision project. This showcase
@@ -74,5 +108,5 @@ train-detection/tracking and rail-segmentation inference scripts. This establish
 a contribution, not sole authorship, accuracy, or the provenance/permission of
 every dataset. No model or dataset was fetched or run for this showcase.
 The original project remains separate; no private source is reproduced here.
-Publication requires the owner's explicit approval and verification of applicable
+Publication of additional original team material requires the owner's explicit approval and verification of applicable
 rights; no repository-wide license has been selected.
